@@ -2,7 +2,7 @@ use std::{
     fs::File,
     io::Write,
     sync::mpsc::RecvTimeoutError,
-    time::{self, Duration, Instant},
+    time::{Duration, Instant},
 };
 
 use anyhow::Result;
@@ -48,7 +48,7 @@ fn main() -> Result<()> {
                 // hardcoded CSV formatting, columns :
                 // - milliseconds since start
                 // - floating point value in micro Amps
-                write!(file, "{},{:.3}", since_start.as_millis(), value)?;
+                writeln!(file, "{},{:.3}", since_start.as_millis(), value)?;
             }
             Ok(NoMatch) => {
                 debug!("No match in the last chunk of measurements");
