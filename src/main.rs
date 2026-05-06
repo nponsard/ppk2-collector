@@ -1,11 +1,13 @@
 use std::{
+    env::args,
     fs::File,
     io::Write,
     sync::mpsc::RecvTimeoutError,
-    time::{Duration, Instant},
+    time::{self, Duration, Instant},
 };
 
 use anyhow::Result;
+use chrono::{DateTime, Local};
 use log::{debug, error, info};
 use ppk2::{
     Ppk2,
@@ -17,9 +19,21 @@ use ppk2::{
 const COLLECTION_DURATION_MIN: u64 = 15;
 
 fn main() -> Result<()> {
+    let mut args = args();
+    args.next();
+    let exp_name = args
+        .next()
+        .map(|s| format!("{}_", s))
+        .unwrap_or("".to_string());
+
+    // year-month-day_hour:minute
+    let date = Local::now().format("%F_%R");
+
+    let file_name = format!("{}{}.csv", exp_name, date);
+
     env_logger::init();
 
-    let mut file = File::create("./result.csv")?;
+    let mut file = File::create(file_name)?;
 
     let port = try_find_ppk2_port()?;
     let mut ppk2 = Ppk2::new(port, ppk2::types::MeasurementMode::Ampere)?;
