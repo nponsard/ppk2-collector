@@ -16,7 +16,7 @@ use ppk2::{
     types::SourceVoltage,
 };
 
-const COLLECTION_DURATION_MIN: u64 = 1;
+const COLLECTION_DURATION_MIN: u64 = 65;
 
 fn main() -> Result<()> {
     let mut args = args();
@@ -36,7 +36,7 @@ fn main() -> Result<()> {
     let mut file = File::create(file_name)?;
 
     let port = try_find_ppk2_port()?;
-    let mut ppk2 = Ppk2::new(port, ppk2::types::MeasurementMode::Source)?;
+    let mut ppk2 = Ppk2::new(port, ppk2::types::MeasurementMode::Ampere)?;
     ppk2.set_source_voltage(SourceVoltage::from_millivolts(3700))?;
     ppk2.set_device_power(ppk2::types::DevicePower::Enabled)?;
 
